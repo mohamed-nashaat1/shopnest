@@ -1,8 +1,19 @@
-
+import { Routes, Route, Link } from "react-router-dom";
+import Home from "./pages/Home";
+import Shop from "./pages/Shop";
 
 function App() {
   return (
-    <h1 className="text-3xl font-bold text-purple-700 p-5">ShopNest works!</h1>
+    <div>
+      <nav className="flex gap-4 p-4 bg-purple-700 text-white">
+        <Link to="/">Home</Link>
+        <Link to="/shop">Shop</Link>
+      </nav>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/shop" element={<Shop />} />
+      </Routes>
+    </div>
   );
 }
 
