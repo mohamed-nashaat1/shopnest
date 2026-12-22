@@ -1,5 +1,13 @@
+import Hero from '../components/Hero'
+import FeaturesBar from '../components/FeaturesBar'
+
 function Home() {
-  return <h1 className="text-2xl font-bold p-8">Home Page</h1>;
+  return (
+    <>
+      <Hero />
+      <FeaturesBar />
+    </>
+  )
 }
 
-export default Home;
+export default Home
