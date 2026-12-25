@@ -1,32 +1,9 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getCategories } from '../services/api'
+import { useFetch } from '../hooks/useFetch'
 
 function CategoryList() {
-  const [categories, setCategories] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
-
-  useEffect(() => {
-    let ignore = false
-
-    async function loadCategories() {
-      try {
-        const data = await getCategories()
-        if (!ignore) setCategories(data)
-      } catch (err) {
-        if (!ignore) setError(err.message)
-      } finally {
-        if (!ignore) setLoading(false)
-      }
-    }
-
-    loadCategories()
-
-    return () => {
-      ignore = true
-    }
-  }, [])
+  const { data: categories, loading, error } = useFetch(getCategories)
 
   return (
     <section className="max-w-7xl mx-auto px-4 mt-10">
@@ -42,9 +19,7 @@ function CategoryList() {
         </div>
       )}
 
-      {error && (
-        <p className="text-red-600">Something went wrong: {error}</p>
-      )}
+      {error && <p className="text-red-600">Something went wrong: {error}</p>}
 
       {!loading && !error && (
         <div className="flex gap-3 overflow-x-auto pb-2">
@@ -63,4 +38,4 @@ function CategoryList() {
   )
 }
 
-export default CategoryList 
+export default CategoryList
