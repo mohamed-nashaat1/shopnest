@@ -1,12 +1,20 @@
-import { Link, NavLink } from 'react-router-dom'
-import { Search, User, Heart, ShoppingCart } from 'lucide-react'
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Search, User, Heart, ShoppingCart } from "lucide-react";
 
 const navLinks = [
-  { to: '/', label: 'Home' },
-  { to: '/shop', label: 'Shop' },
-]
+  { to: "/", label: "Home" },
+  { to: "/shop", label: "Shop" },
+];
 
 function Navbar() {
+  const navigate = useNavigate();
+
+  function handleSearch(e) {
+    e.preventDefault();
+    const q = new FormData(e.currentTarget).get("q").trim();
+    navigate(q ? `/shop?q=${encodeURIComponent(q)}` : "/shop");
+  }
+
   return (
     <header className="bg-white shadow-sm">
       <div className="bg-indigo-900 text-white text-sm text-center py-2">
@@ -18,9 +26,11 @@ function Navbar() {
           ShopNest
         </Link>
 
-        <form className="flex flex-1 max-w-xl">
+        <form onSubmit={handleSearch} className="flex flex-1 max-w-xl">
           <input
             type="search"
+            name="q"
+            aria-label="Search products"
             placeholder="Search for products..."
             className="flex-1 border border-gray-300 rounded-l-lg px-4 py-2 outline-none focus:border-purple-600"
           />
@@ -57,8 +67,8 @@ function Navbar() {
             className={({ isActive }) =>
               `py-3 border-b-2 ${
                 isActive
-                  ? 'border-purple-700 text-purple-700 font-semibold'
-                  : 'border-transparent text-gray-700'
+                  ? "border-purple-700 text-purple-700 font-semibold"
+                  : "border-transparent text-gray-700"
               }`
             }
           >
@@ -67,7 +77,7 @@ function Navbar() {
         ))}
       </nav>
     </header>
-  )
+  );
 }
 
-export default Navbar
+export default Navbar;
